@@ -4,7 +4,7 @@ version = "0.1.0"
 edition = "2024"
 
 [[bin]]
-name = "zpi"
+name = "rust_backend_template"
 path = "src/main.rs"
 
 [workspace]
@@ -15,9 +15,9 @@ database = { path = "database" }
 
 axum = "0.8.8"
 dotenvy = "0.15.7"
-serde = "1.0.228"
-serde_json = "1.0.149"
 thiserror = "2.0.17"
+# serde_json = "1.0.149"
+# serde = {version= "1.0.228", features = ["derive"]}
 tracing = { version = "=0.1", default-features = false }
 tracing-subscriber = { version = "=0.3", default-features = false, features = [
     "env-filter",
