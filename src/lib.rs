@@ -2,6 +2,7 @@ use crate::{config::AppConfig, error::AppError, handlers::version::VersionHandle
 use axum::{Router, routing::get};
 use database::Database;
 use tower_http::{compression::CompressionLayer, cors::CorsLayer, trace::TraceLayer};
+use tracing::info;
 
 pub mod config;
 mod error;
@@ -28,6 +29,7 @@ pub async fn start_app(config: AppConfig) -> Result<(), AppError> {
 
     // start server
     let listener = tokio::net::TcpListener::bind("0.0.0.0:3000").await?;
+    info!("Listening on http://{}/", listener.local_addr().unwrap());
     axum::serve(listener, app)
         .with_graceful_shutdown(shutdown_signal())
         .await?;
