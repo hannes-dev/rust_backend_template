@@ -40,7 +40,7 @@ impl<'a> UserRepo<'a> {
         sqlx::query_as(
             "
             UPDATE user SET username = ? WHERE id = ?
-            RETURNING id, username
+            RETURNING id, username;
             ",
         )
         .bind(patch_user.username)
